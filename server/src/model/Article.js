@@ -54,8 +54,16 @@ const articleSchema = new mongoose.Schema({
     type: Number,
   },
   article_type: {
+    // Articles can be of type "article", "crossword", "sudoku", or "video"
     required: true,
     type: String,
+  },
+  video_link: {
+    type: String,
+    // only required if article_type is a video
+    required: function () {
+      return this.article_type === "video";
+    }
   },
 });
 

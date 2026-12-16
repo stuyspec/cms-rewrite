@@ -47,6 +47,7 @@ function Create_Draft() {
   const [html, setHTML] = useState<string>("");
   const [subSection, setSubSection] = useState<string>("");
   const [articleType, setArticleType] = useState<string>("article");
+  const [videoLink, setVideoLink] = useState<string>("");
 
   const new_draft_handler = async () => {
     // console.log(draftToHtml(convertToRaw(editorState.getCurrentContent())));
@@ -76,6 +77,7 @@ function Create_Draft() {
       section_id: section_id,
       summary: summary,
       article_type: articleType,
+      ...(articleType === "video" ? { video_link: videoLink } : {}),
     };
     if (coverImageURL && cover_image_contributors) {
       body.cover_image = coverImageURL[0];
@@ -181,6 +183,7 @@ function Create_Draft() {
             <option value="article">article</option>
             <option value="sudoku">sudoku</option>
             <option value="crossword">crossword</option>
+            <option value="video">video</option>
           </select>
         </h3>
         <h3>
@@ -243,6 +246,17 @@ function Create_Draft() {
             <div className="formattedEditor">
               <Editor setHTML={setHTML} />
             </div>
+          </>
+        )}
+
+        {articleType === "video" && (
+          <>
+            <label>Video link (this should only appear if article_type is "video")</label>
+            <div>
+            <input id="video_link"
+            value={videoLink}
+            onChange={(e) => setVideoLink(e.target.value)}></input>
+          </div>
           </>
         )}
 

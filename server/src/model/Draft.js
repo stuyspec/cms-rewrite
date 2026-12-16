@@ -57,6 +57,13 @@ const draftSchema = new mongoose.Schema({
     required: true,
     type: String,
   },
+  video_link: {
+    type: String,
+    // only required if article_type is a video
+    required: function () {
+      return this.article_type === "video";
+    }
+  },
 });
 
 const draftModelfordb = mongoose.model("Draft", draftSchema);

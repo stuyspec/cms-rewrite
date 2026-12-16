@@ -40,6 +40,11 @@ const draftValidation = (data) => {
     other_images: Joi.array().items(Joi.string().uri()).optional(),
     sub_section: Joi.string().max(32).optional(),
     article_type: Joi.string().required(),
+    video_link: Joi.string().min(20).max(50).when("article_type", {
+      is: "video",
+      then: Joi.required(),
+      otherwise: Joi.optional(),
+    })
   });
 
   //validate data

@@ -11,30 +11,40 @@ const app = express();
 
 let env = process.env.NODE_ENV || "development";
 if (env == "development") {
-	app.use(cors());
+  app.use(cors());
 }
 
 console.log(`App is in ${env}!`);
 
 app.use(express.json());
 app.use(
-	fileUpload({
-		createParentPath: true,
-	})
+  fileUpload({
+    createParentPath: true,
+  }),
 );
 app.use(helmet());
 app.use(morgan("tiny"));
 
 const db_str = process.env.MONGODB_URI;
+
+const db = mongoose.connection;
+db.on("disconnected", () => console.error("MongoDB disconnected"));
+db.on("reconnected", () => console.log("MongoDB reconnected"));
+db.on("error", (err) => console.error("MongoDB connection error:", err));
+
 mongoose.connect(
-	db_str,
-	{
-		useNewUrlParser: true,
-		useUnifiedTopology: true,
-	},
-	() => {
-		console.log("connected to db!");
-	}
+  db_str,
+  {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  },
+  (error) => {
+    if (error) {
+      console.error(error);
+    } else {
+      console.log("connected to db!");
+    }
+  },
 );
 
 // import Routes
@@ -43,7 +53,7 @@ const apiRouter = require("./routes/api").router;
 //Routes Middleware
 app.use("/api/", apiRouter);
 app.get("/", function (req, res) {
-	res.send("Hello World to the backend");
+  res.send("Hello World to the backend");
 });
 
 // Configure a middleware for 404s and the error handler
@@ -52,5 +62,5 @@ app.use(middlewares.errorHandler);
 
 const port = process.env.PORT || 5678;
 app.listen(port, () => {
-	console.log("Sever is up and running at http://127.0.0.1:" + port);
+  console.log("Server is up and running at http://127.0.0.1:" + port);
 });

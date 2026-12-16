@@ -253,6 +253,7 @@ function EditDraftPage() {
                 <option value="4">Humor</option>
                 <option value="5">Sports</option>
                 <option value="9">Games</option>
+                <option value="10">Videos</option>
                 <option value="7">Media</option>
                 <option value="8">Spec+</option>
               </select>
