@@ -57,6 +57,9 @@ const articleSchema = new mongoose.Schema({
     required: true,
     type: String,
   },
+  tags: {
+    type: String,
+  }
 });
 
 const articleModelfordb = mongoose.model("article", articleSchema);

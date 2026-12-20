@@ -57,6 +57,9 @@ const draftSchema = new mongoose.Schema({
     required: true,
     type: String,
   },
+  tags: {
+    type: String,
+  },
 });
 
 const draftModelfordb = mongoose.model("Draft", draftSchema);

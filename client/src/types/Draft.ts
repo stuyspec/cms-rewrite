@@ -16,4 +16,5 @@ export default interface Draft {
   cover_image_source: string;
   sub_section: string | undefined;
   article_type: string;
+  tags: string | undefined;
 }

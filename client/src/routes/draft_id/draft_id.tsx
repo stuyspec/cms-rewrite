@@ -31,6 +31,7 @@ function EditDraftPage() {
   const [html, setHTML] = useState("");
   const [subSection, setSubSection] = useState<string>("");
   const [articleType, setArticleType] = useState<string>("article");
+  const [tags, setTags] = useState<string>("");
 
   const fetchDraft = async () => {
     const rjson = (await safe_fetch(window.BASE_URL + "/api/db/get_drafts", {
@@ -50,6 +51,7 @@ function EditDraftPage() {
         : [],
     );
     setSubSection(rjson.drafts[0].sub_section || "");
+    setTags(rjson.drafts[0].tags || "");
     setArticleType(rjson.drafts[0].article_type || "article");
     // Sudoku only calls setHTML when its own submit button is pressed, so seed
     // this to stop "Submit the edit" from overwriting the puzzle with "".
@@ -90,6 +92,11 @@ function EditDraftPage() {
     if (subSection) {
       send.sub_section = subSection;
     }
+
+    if (tags) {
+      send.tags = tags;
+    }
+    
     const cover_image_to_use = coverImageURL
       ? coverImageURL
       : draft?.cover_image;
@@ -283,6 +290,17 @@ function EditDraftPage() {
                 })}
               </select>
             </h3>
+            <h3>
+          Tags: &nbsp;
+          <select
+            onChange={(e) => {setTags(e.target.value);}}
+            value={tags}
+            defaultValue={draft.tags}
+          >
+            <option value="" />
+            <option value="Spoilers">Spoilers</option>
+          </select>
+        </h3>
             {articleType === "sudoku" ? (
               <div className="sudoku">
                 {/* draft.text is only JSON if the saved draft is already a sudoku */}
