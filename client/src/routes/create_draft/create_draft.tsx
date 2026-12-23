@@ -47,6 +47,7 @@ function Create_Draft() {
   const [html, setHTML] = useState<string>("");
   const [subSection, setSubSection] = useState<string>("");
   const [articleType, setArticleType] = useState<string>("article");
+  const [tags, setTags] = useState<string>("");
 
   const new_draft_handler = async () => {
     // console.log(draftToHtml(convertToRaw(editorState.getCurrentContent())));
@@ -85,6 +86,10 @@ function Create_Draft() {
 
     if (subSection) {
       body.sub_section = subSection;
+    }
+
+    if (tags) {
+      body.tags = tags;
     }
 
     console.log({ body });
@@ -222,6 +227,16 @@ function Create_Draft() {
                 </optgroup>
               );
             })}
+          </select>
+        </h3>
+        <h3>
+          Tags: &nbsp;
+          <select
+            onChange={(e) => {setTags(e.target.value);}}
+            value={tags}
+          >
+            <option value="" />
+            <option value="Spoilers">Spoilers</option>
           </select>
         </h3>
 
